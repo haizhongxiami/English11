@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Nexus Innovations</title>
+    <style>
+        /* 全局样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* 导航栏 */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #0066cc, #00aaff);
+            border-radius: 8px;
+            margin-right: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: #0066cc;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #0066cc;
+        }
+        
+        /* 英雄区域 */
+        .hero {
+            background: linear-gradient(135deg, #0066cc, #00aaff);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* 公司简介 */
+        .company-profile {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: #0066cc;
+        }
+        
+        .profile-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .profile-text {
+            flex: 1;
+        }
+        
+        .profile-image {
+            flex: 1;
+            height: 300px;
+            background-color: #e9ecef;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6c757d;
+        }
+        
+        /* 管理层介绍 */
+        .management {
+            padding: 80px 0;
+            background-color: #f8f9fa;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .team-member {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .team-member:hover {
+            transform: translateY(-10px);
+        }
+        
+        .member-photo {
+            height: 250px;
+            background-color: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6c757d;
+        }
+        
+        .member-info {
+            padding: 20px;
+        }
+        
+        .member-info h3 {
+            margin-bottom: 5px;
+            color: #0066cc;
+        }
+        
+        .member-info .position {
+            color: #6c757d;
+            margin-bottom: 15px;
+        }
+        
+        /* 产品信息 */
+        .products {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .product-card {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .product-image {
+            height: 200px;
+            background-color: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6c757d;
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-info h3 {
+            margin-bottom: 10px;
+            color: #0066cc;
+        }
+        
+        /* 页脚 */
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+        
+        .footer-logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+        }
+        
+        .footer-links {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .footer-links div h4 {
+            margin-bottom: 15px;
+            color: #00aaff;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 8px;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #ccc;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .profile-content {
+                flex-direction: column;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 30px;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <div class="logo-icon">NI</div>
+                    <div class="logo-text">Nexus Innovations</div>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#" class="active">About Us</a></li>
+                    <li><a href="#">Products</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 英雄区域 -->
+    <section class="hero">
+        <div class="container">
+            <h1>About Nexus Innovations</h1>
+            <p>We are a forward-thinking technology company dedicated to creating innovative solutions that shape the future.</p>
+        </div>
+    </section>
+
+    <!-- 公司简介 -->
+    <section class="company-profile">
+        <div class="container">
+            <h2 class="section-title">Our Company</h2>
+            <div class="profile-content">
+                <div class="profile-text">
+                    <p>Founded in 2023, Nexus Innovations is a cutting-edge technology company focused on developing innovative software solutions for businesses worldwide. Our mission is to bridge the gap between complex technology and practical business applications.</p>
+                    <br>
+                    <p>We specialize in creating intuitive, powerful tools that help companies streamline their operations, enhance productivity, and drive growth. Our team of experts combines deep industry knowledge with technical excellence to deliver solutions that make a real difference.</p>
+                    <br>
+                    <p>At Nexus Innovations, we believe in the power of collaboration, innovation, and customer-centric design. We're committed to pushing the boundaries of what's possible and helping our clients succeed in an increasingly digital world.</p>
+                </div>
+                <div class="profile-image">
+                    [Company Image Placeholder]
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 管理层介绍 -->
+    <section class="management">
+        <div class="container">
+            <h2 class="section-title">Our Leadership Team</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="member-photo">
+                        [CEO Photo]
+                    </div>
+                    <div class="member-info">
+                        <h3>Alexandra Chen</h3>
+                        <p class="position">Chief Executive Officer</p>
+                        <p>Alexandra brings over 15 years of experience in technology leadership and business strategy. She founded Nexus Innovations with a vision to create technology that truly serves people.</p>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="member-photo">
+                        [CTO Photo]
+                    </div>
+                    <div class="member-info">
+                        <h3>Dr. Benjamin Wright</h3>
+                        <p class="position">Chief Technology Officer</p>
+                        <p>Benjamin holds a PhD in Computer Science and leads our technical innovation efforts. His expertise in AI and machine learning drives our product development.</p>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="member-photo">
+                        [COO Photo]
+                    </div>
+                    <div class="member-info">
+                        <h3>Maria Rodriguez</h3>
+                        <p class="position">Chief Operating Officer</p>
+                        <p>Maria oversees our daily operations and ensures that our projects are delivered on time and exceed client expectations. She has a proven track record in scaling tech companies.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 产品信息 -->
+    <section class="products">
+        <div class="container">
+            <h2 class="section-title">Our Products</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        [Product 1 Image]
+                    </div>
+                    <div class="product-info">
+                        <h3>NexusConnect</h3>
+                        <p>A powerful integration platform that connects all your business applications, enabling seamless data flow and process automation across your organization.</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        [Product 2 Image]
+                    </div>
+                    <div class="product-info">
+                        <h3>DataInsight AI</h3>
+                        <p>Our advanced analytics platform uses artificial intelligence to transform complex data into actionable insights, helping you make better business decisions.</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        [Product 3 Image]
+                    </div>
+                    <div class="product-info">
+                        <h3>Workflow Optimizer</h3>
+                        <p>Streamline your business processes with our intuitive workflow management tool that reduces manual tasks and increases team productivity.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">Nexus Innovations</div>
+                <div class="footer-links">
+                    <div>
+                        <h4>Company</h4>
+                        <ul>
+                            <li><a href="#">About Us</a></li>
+                            <li><a href="#">Careers</a></li>
+                            <li><a href="#">News</a></li>
+                            <li><a href="#">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Products</h4>
+                        <ul>
+                            <li><a href="#">NexusConnect</a></li>
+                            <li><a href="#">DataInsight AI</a></li>
+                            <li><a href="#">Workflow Optimizer</a></li>
+                            <li><a href="#">All Products</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Support</h4>
+                        <ul>
+                            <li><a href="#">Help Center</a></li>
+                            <li><a href="#">Documentation</a></li>
+                            <li><a href="#">Community</a></li>
+                            <li><a href="#">Contact Support</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Nexus Innovations. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
